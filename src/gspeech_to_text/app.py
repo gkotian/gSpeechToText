@@ -11,7 +11,6 @@ from pynput import keyboard
 from gspeech_to_text.audio import AudioRecorder
 from gspeech_to_text.config import Settings
 from gspeech_to_text.hotkey import HoldHotkey
-from gspeech_to_text.popup import PopupMenuWindow
 from gspeech_to_text.transcription import Transcriber
 from gspeech_to_text.tray import TrayIcon
 from gspeech_to_text.typing import TextTyper
@@ -29,10 +28,7 @@ class SpeechToTextApp:
         self.worker = Thread(target=self._worker_loop, daemon=True)
         self.stop_event = Event()
         self.listener: keyboard.Listener | None = None
-        self.popup = PopupMenuWindow(self.shutdown) if settings.tray_enabled else None
-        self.tray = (
-            TrayIcon(self._toggle_popup, self.shutdown) if settings.tray_enabled else None
-        )
+        self.tray = TrayIcon() if settings.tray_enabled else None
         self.hotkey = HoldHotkey(
             on_hold_start=self._handle_hold_start,
             on_hold_end=self._handle_hold_end,
@@ -41,8 +37,6 @@ class SpeechToTextApp:
     def run(self) -> None:
         self.worker.start()
         self._install_signal_handlers()
-        if self.popup is not None:
-            self.popup.start()
         if self.tray is not None:
             self.tray.start()
         listener = self.hotkey.create_listener()
@@ -70,8 +64,6 @@ class SpeechToTextApp:
             self.listener.stop()
         if self.tray is not None:
             self.tray.stop()
-        if self.popup is not None:
-            self.popup.stop()
 
     def _handle_hold_start(self) -> None:
         if self.stop_event.is_set():
@@ -79,8 +71,6 @@ class SpeechToTextApp:
         try:
             if self.tray is not None:
                 self.tray.set_state("listening")
-            if self.popup is not None:
-                self.popup.set_state("listening")
             self.recorder.start()
         except Exception:
             LOGGER.exception("Failed to start recording")
@@ -97,14 +87,10 @@ class SpeechToTextApp:
         if audio_path is not None:
             if self.tray is not None:
                 self.tray.set_state("transcribing")
-            if self.popup is not None:
-                self.popup.set_state("transcribing")
             self.jobs.put(audio_path)
         else:
             if self.tray is not None:
                 self.tray.set_state("idle")
-            if self.popup is not None:
-                self.popup.set_state("idle")
 
     def _worker_loop(self) -> None:
         while True:
@@ -124,8 +110,6 @@ class SpeechToTextApp:
             finally:
                 if self.tray is not None:
                     self.tray.set_state("idle")
-                if self.popup is not None:
-                    self.popup.set_state("idle")
                 audio_path.unlink(missing_ok=True)
                 self.jobs.task_done()
 
@@ -142,7 +126,3 @@ class SpeechToTextApp:
         if self.worker.is_alive():
             self.jobs.put(None)
             self.worker.join(timeout=2)
-
-    def _toggle_popup(self) -> None:
-        if self.popup is not None and not self.stop_event.is_set():
-            self.popup.toggle()

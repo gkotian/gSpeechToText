@@ -31,7 +31,7 @@ This first version targets Linux desktop sessions.
 
 ## Recommended Python version
 
-Use Python `3.11` or `3.12`. Some speech dependencies can lag behind the newest Python release.
+The project currently does not pin a specific Python version. Use whatever system Python is active. If dependency compatibility becomes a problem, we can pin it later.
 
 ## Using uv
 
@@ -40,7 +40,7 @@ This project is set up to work well with `uv`, so you do not need to manage a vi
 Install dependencies into uv's managed environment:
 
 ```bash
-uv sync --python 3.12
+uv sync
 ```
 
 Run the app:
@@ -52,13 +52,13 @@ uv run gspeech-to-text
 If you prefer a one-shot command without syncing first:
 
 ```bash
-uv run --python 3.12 gspeech-to-text
+uv run gspeech-to-text
 ```
 
 If you want to add dev tools later:
 
 ```bash
-uv sync --extra dev --python 3.12
+uv sync --extra dev
 ```
 
 ## System packages
@@ -90,7 +90,7 @@ On i3/X11, a tray icon should also appear in the i3bar:
 - dark icon: idle
 - blue icon: listening
 - yellow icon: transcribing
-- primary-click the tray icon to open a small control popup with `Close` and `Quit`
+- click behavior is intentionally undefined for now; the tray icon is currently visual status only
 
 ## Configuration
 
