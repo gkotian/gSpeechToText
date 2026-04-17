@@ -23,13 +23,20 @@ dev = [
 ]
 
 [project.scripts]
-gspeech-to-text = "gspeech_to_text.main:main"
+gspeech-to-text = "main:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
-
-[tool.setuptools.packages.find]
-where = ["src"]
+py-modules = [
+  "app",
+  "audio",
+  "config",
+  "hotkey",
+  "main",
+  "text_typer",
+  "transcription",
+  "tray",
+]
 
 [tool.ruff]
 line-length = 100

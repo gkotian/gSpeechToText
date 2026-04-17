@@ -5,7 +5,7 @@ from pathlib import Path
 
 from faster_whisper import WhisperModel
 
-from gspeech_to_text.config import Settings
+from config import Settings
 
 LOGGER = logging.getLogger(__name__)
 

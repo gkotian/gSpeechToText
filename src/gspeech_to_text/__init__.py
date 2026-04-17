@@ -1,1 +1,0 @@
-"""gSpeechToText package."""

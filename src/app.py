@@ -8,12 +8,12 @@ from threading import Event, Thread
 
 from pynput import keyboard
 
-from gspeech_to_text.audio import AudioRecorder
-from gspeech_to_text.config import Settings
-from gspeech_to_text.hotkey import HoldHotkey
-from gspeech_to_text.transcription import Transcriber
-from gspeech_to_text.tray import TrayIcon
-from gspeech_to_text.typing import TextTyper
+from audio import AudioRecorder
+from config import Settings
+from hotkey import HoldHotkey
+from text_typer import TextTyper
+from transcription import Transcriber
+from tray import TrayIcon
 
 LOGGER = logging.getLogger(__name__)
 

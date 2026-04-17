@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import logging
 
-from gspeech_to_text.app import SpeechToTextApp
-from gspeech_to_text.config import Settings
+from app import SpeechToTextApp
+from config import Settings
 
 
 def configure_logging() -> None:

@@ -10,7 +10,7 @@ from threading import Lock
 import numpy as np
 import sounddevice as sd
 
-from gspeech_to_text.config import Settings
+from config import Settings
 
 LOGGER = logging.getLogger(__name__)
 

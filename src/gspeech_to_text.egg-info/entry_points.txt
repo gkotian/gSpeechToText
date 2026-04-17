@@ -1,2 +1,0 @@
-[console_scripts]
-gspeech-to-text = gspeech_to_text.main:main
